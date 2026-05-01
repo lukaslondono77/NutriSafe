@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NutriSafe Planner</title>
+  <meta name="description" content="Planificador de comidas personalizado para alergias y objetivos nutricionales." />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">NS</span>
+      <h1 data-i18n="brand">NutriSafe Planner</h1>
+    </div>
+    <div class="lang-switch">
+      <button id="lang-es" class="lang-btn active" type="button">ES</button>
+      <button id="lang-en" class="lang-btn" type="button">EN</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="profile" data-i18n="tab.profile">Perfil</button>
+    <button class="tab" data-tab="plan" data-i18n="tab.plan">Plan semanal</button>
+    <button class="tab" data-tab="shopping" data-i18n="tab.shopping">Lista de compras</button>
+    <button class="tab" data-tab="tracker" data-i18n="tab.tracker">Tracker</button>
+  </nav>
+
+  <main>
+    <!-- ─────────────── PROFILE TAB ─────────────── -->
+    <section id="tab-profile" class="panel active">
+      <div class="card">
+        <h2 data-i18n="profile.allergies.title">Alergias e intolerancias</h2>
+        <p class="muted" data-i18n="profile.allergies.help">Selecciona todo lo que necesitas evitar. El "Filtro de Seguridad" excluirá recetas que contengan estos ingredientes.</p>
+        <div id="allergen-list" class="chip-grid"></div>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="profile.diet.title">Preferencias dietéticas</h2>
+        <p class="muted" data-i18n="profile.diet.help">Etiquetas que cada receta debe cumplir.</p>
+        <div id="diet-list" class="chip-grid"></div>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="profile.targets.title">Objetivos nutricionales diarios</h2>
+        <p class="muted" data-i18n="profile.targets.help">Macros y micronutrientes objetivo. Los valores por defecto son una referencia para adultos.</p>
+        <div id="targets-form" class="targets-grid"></div>
+        <button id="targets-reset" class="btn-ghost" type="button" data-i18n="profile.targets.reset">Restablecer valores por defecto</button>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="profile.pantry.title">Despensa (ya lo tengo)</h2>
+        <p class="muted" data-i18n="profile.pantry.help">Una línea por ingrediente. Estos se restarán de la lista de compras.</p>
+        <textarea id="pantry-text" rows="4" placeholder="Aceite de oliva&#10;Sal&#10;Pimienta negra"></textarea>
+      </div>
+
+      <div class="actions">
+        <button id="save-profile" class="btn-primary" type="button" data-i18n="profile.save">Guardar perfil</button>
+        <span id="save-status" class="save-status"></span>
+      </div>
+    </section>
+
+    <!-- ─────────────── PLAN TAB ─────────────── -->
+    <section id="tab-plan" class="panel">
+      <div class="card">
+        <div class="row">
+          <h2 data-i18n="plan.title">Plan semanal</h2>
+          <div class="row gap">
+            <label class="inline-check">
+              <input type="checkbox" id="include-snack" checked />
+              <span data-i18n="plan.includeSnack">Incluir snack</span>
+            </label>
+            <button id="generate-plan" class="btn-primary" type="button" data-i18n="plan.generate">Generar plan</button>
+          </div>
+        </div>
+        <p id="plan-status" class="muted"></p>
+        <div id="plan-output" class="plan-grid"></div>
+      </div>
+    </section>
+
+    <!-- ─────────────── SHOPPING TAB ─────────────── -->
+    <section id="tab-shopping" class="panel">
+      <div class="card">
+        <div class="row">
+          <h2 data-i18n="shopping.title">Lista de compras</h2>
+          <div class="row gap">
+            <button id="build-shopping" class="btn-primary" type="button" data-i18n="shopping.build">Construir lista</button>
+            <button id="copy-shopping" class="btn-ghost" type="button" data-i18n="shopping.copy">Copiar</button>
+            <button id="print-shopping" class="btn-ghost" type="button" data-i18n="shopping.print">Imprimir</button>
+          </div>
+        </div>
+        <p id="shopping-status" class="muted"></p>
+        <div id="shopping-output" class="shopping-grid"></div>
+      </div>
+    </section>
+
+    <!-- ─────────────── TRACKER TAB ─────────────── -->
+    <section id="tab-tracker" class="panel">
+      <div class="card">
+        <h2 data-i18n="tracker.title">Tracker nutricional semanal</h2>
+        <p class="muted" data-i18n="tracker.help">Promedio diario del plan generado vs. tus objetivos.</p>
+        <div id="tracker-output" class="tracker-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span data-i18n="foot.disclaimer">Esta app es una herramienta de planificación. No reemplaza el consejo médico profesional.</span>
+  </footer>
+
+  <script src="/i18n.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
